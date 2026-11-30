@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { IconX } from "./Icons";
 
 export function Modal({ open, onClose, title, children, width = 560 }) {
@@ -9,8 +10,17 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
+  // Lock page scroll behind the dialog
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
+
   if (!open) return null;
-  return (
+  // Render on <body> so "position: fixed" is relative to the screen, not an animated parent
+  return createPortal(
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <div className="modal card" role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth: width }}>
         {title && (
@@ -21,7 +31,8 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
         )}
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

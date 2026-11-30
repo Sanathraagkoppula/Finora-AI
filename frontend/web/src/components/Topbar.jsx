@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useFinance } from "../context/FinanceContext";
 import { useAuth } from "../context/AuthContext";
 import { IconSearch, IconBell, IconMenu, IconAlert, IconCheck, IconSettings, IconLogout } from "./Icons";
@@ -18,6 +18,7 @@ export default function Topbar({ title, subtitle, onMenu }) {
   const { search, setSearch, transactions, budgets } = useFinance();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [openBell, setOpenBell] = useState(false);
   const [openUser, setOpenUser] = useState(false);
   const bellRef = useRef(null);
@@ -48,7 +49,7 @@ export default function Topbar({ title, subtitle, onMenu }) {
         {subtitle && <p>{subtitle}</p>}
       </div>
       <div className="topbar-actions">
-        <label className="search">
+        <label className={`search ${pathname === "/" ? "" : "hide-mobile"}`}>
           <IconSearch size={20} />
           <input placeholder="Search transactions..." value={search} aria-label="Search transactions"
             onChange={(e) => setSearch(e.target.value)} onKeyDown={onKeyDown} />
@@ -68,9 +69,9 @@ export default function Topbar({ title, subtitle, onMenu }) {
               )}
               {alerts.map((a) => (
                 <Link key={a.id} to="/budgets" className="notice" onClick={() => setOpenBell(false)}>
-                  <span className={`notice-icon ${a.pct >= 100 ? "over" : "near"}`}><IconAlert size={16} /></span>
+                  <span className={`notice-icon ${a.spent >= a.limit ? "over" : "near"}`}><IconAlert size={16} /></span>
                   <span>
-                    <strong>{a.category} budget {a.pct >= 100 ? "exceeded" : `at ${Math.round(a.pct)}%`}</strong>
+                    <strong>{a.category} budget {a.spent > a.limit ? "exceeded" : a.spent === a.limit ? "limit reached" : `at ${Math.round(a.pct)}%`}</strong>
                     <small>{formatINR(a.spent, 0)} of {formatINR(a.limit, 0)} spent this month</small>
                   </span>
                 </Link>

@@ -37,7 +37,7 @@ function buildInsights(transactions, budgets) {
   budgets.forEach((b) => {
     const spent = cats.find((c) => c.name === b.category)?.value || 0;
     const pct = (spent / b.limit) * 100;
-    if (pct >= 100) out.push({ kind: "alert", title: `${b.category} budget exceeded`, text: `Spent ${formatINR(spent, 0)} of ${formatINR(b.limit, 0)} (${pct.toFixed(0)}%).` });
+    if (spent > b.limit) out.push({ kind: "alert", title: `${b.category} budget exceeded`, text: `Spent ${formatINR(spent, 0)} of ${formatINR(b.limit, 0)} (${pct.toFixed(0)}%).` });
     else if (pct >= 80) out.push({ kind: "warn", title: `${b.category} budget at ${pct.toFixed(0)}%`, text: `Only ${formatINR(b.limit - spent, 0)} left for the rest of the month.` });
   });
 

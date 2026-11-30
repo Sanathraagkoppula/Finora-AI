@@ -96,7 +96,7 @@ export default function TransactionForm({ editing, onDone, onCancel, showDate = 
         </Field>
       </div>
 
-      <div className={`form-grid ${withDate ? "" : "two"}`}>
+      <div className={`form-grid ${withDate ? "meta" : "two"}`}>
         <Field label="Description" icon={IconText}>
           <input maxLength={200} placeholder="Transaction description" value={form.description} onChange={set("description")} />
         </Field>

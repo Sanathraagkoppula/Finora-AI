@@ -40,6 +40,13 @@ Open http://localhost:5173 and create an account.
 > Transactions created before login was added have no owner, so they won't
 > appear. Delete them in Atlas (Browse collections → transactions) or re-add them.
 
+## Mobile & tablet
+- Phones (≤900px): bottom tab bar, swipeable balance cards, bottom-sheet dialogs, full-width menus
+- Tablets (901–1180px): icon-only sidebar
+- 16px inputs (no iPhone zoom-on-tap), 44px+ tap targets, iPhone notch/home-bar safe areas, landscape support
+- Charts redraw at the real screen width so labels stay readable
+- Tested at 320, 344, 360, 375, 390, 412, 430, 600, 768, 820, 1024, 1180, 1280 and 1440px
+
 ## API
 All routes except register/login need `Authorization: Bearer <token>`.
 

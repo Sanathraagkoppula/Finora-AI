@@ -5,6 +5,7 @@ import { FinanceProvider, useFinance } from "./context/FinanceContext";
 import { ToastProvider } from "./context/ToastContext";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
+import BottomNav from "./components/BottomNav";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
 import Analytics from "./pages/Analytics";
@@ -69,6 +70,7 @@ function Layout() {
           <Outlet />
         </div>
       </main>
+      <BottomNav />
       <div className="corner-glow" aria-hidden />
     </div>
   );

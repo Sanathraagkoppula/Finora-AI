@@ -95,7 +95,7 @@ export default function Budgets() {
         {budgets.map((b) => {
           const s = spent[b.category] || 0;
           const pct = b.limit ? (s / b.limit) * 100 : 0;
-          const state = pct >= 100 ? "over" : pct >= 80 ? "near" : "ok";
+          const state = s > b.limit ? "over" : pct >= 80 ? "near" : "ok";
           return (
             <section key={b.id} className={`card budget-card ${state}`}>
               <div className="row-between">
@@ -118,7 +118,7 @@ export default function Budgets() {
               <div className="row-between small">
                 <span className="muted">{pct.toFixed(0)}% used</span>
                 <span className={state === "over" ? "neg" : "muted"}>
-                  {state === "over" ? `Over by ${formatINR(s - b.limit, 0)}` : `${formatINR(b.limit - s, 0)} left`}
+                  {state === "over" ? `Over by ${formatINR(s - b.limit, 0)}` : s === b.limit ? "Limit reached" : `${formatINR(b.limit - s, 0)} left`}
                 </span>
               </div>
             </section>
