@@ -1,36 +1,29 @@
-import express from 'express'
-import mongoose from 'mongoose'
-import cors from 'cors'
-import dotenv from 'dotenv'
-import transactionRoutes from './routes/transactionRoutes.js'  // NEW
+import dns from 'dns'
+dns.setServers(['8.8.8.8', '1.1.1.1'])   // fixes "querySrv ECONNREFUSED" on some networks
 
+import dotenv from 'dotenv'
 dotenv.config()
 
-const app = express()
+import connectDB from './config/db.js'
+
 const PORT = process.env.PORT || 5000
 
-// Middleware
-app.use(cors())
-app.use(express.json())
+// Refuse to start with missing or weak secrets
+if (!process.env.MONGODB_URI) {
+  console.error('❌ MONGODB_URI is missing in backend/.env')
+  process.exit(1)
+}
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error('❌ JWT_SECRET is missing or shorter than 32 characters in backend/.env')
+  console.error('   Generate one with:  node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"')
+  process.exit(1)
+}
 
-// Routes
-app.use('/api/transactions', transactionRoutes)            // NEW
+// Import the app after dotenv so CLIENT_URL etc. are available
+const { default: app } = await import('./app.js')
 
-// Health check
-app.get('/', (req, res) => {
-  res.send('AI Finance Tracker API is running')
+await connectDB()
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`)
 })
-
-// Connect to MongoDB, then start the server
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log('✅ MongoDB connected')
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`)
-    })
-  })
-  .catch((error) => {
-    console.error('❌ MongoDB connection failed:', error.message)
-    process.exit(1)
-  })

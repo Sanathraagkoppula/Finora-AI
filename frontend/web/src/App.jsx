@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Outlet, useLocation, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { FinanceProvider, useFinance } from "./context/FinanceContext";
+import { ToastProvider } from "./context/ToastContext";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import Dashboard from "./pages/Dashboard";
@@ -9,6 +11,8 @@ import Analytics from "./pages/Analytics";
 import AIInsights from "./pages/AIInsights";
 import Budgets from "./pages/Budgets";
 import Settings from "./pages/Settings";
+import AuthPage from "./pages/AuthPage";
+import { LogoBars } from "./components/Icons";
 import { greeting } from "./utils/format";
 import "./App.css";
 
@@ -17,16 +21,36 @@ const PAGE_TITLES = {
   "/analytics": ["Analytics", "See where your money comes from and where it goes."],
   "/ai-insights": ["AI Insights", "Personalised tips based on your spending habits."],
   "/budgets": ["Budgets", "Set monthly limits and stay on track."],
-  "/settings": ["Settings", "Manage your profile, notifications and data."],
+  "/settings": ["Settings", "Manage your profile, security and preferences."],
 };
+
+function Splash() {
+  return (
+    <div className="splash"><LogoBars /><span>Loading Finora AI…</span></div>
+  );
+}
+
+// Only logged-in users can see the app
+function RequireAuth() {
+  const { user, checking } = useAuth();
+  const location = useLocation();
+  if (checking) return <Splash />;
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  return (
+    <FinanceProvider>
+      <Layout />
+    </FinanceProvider>
+  );
+}
 
 function Layout() {
   const { pathname } = useLocation();
-  const { profile } = useFinance();
+  const { profile, error, reload } = useFinance();
   const [menuOpen, setMenuOpen] = useState(false);
+  const firstName = (profile.name || "").split(" ")[0];
 
   const [title, subtitle] = PAGE_TITLES[pathname] || [
-    <>{greeting()}, {profile.name} <span className="wave">👋</span></>,
+    <>{greeting()}, {firstName} <span className="wave">👋</span></>,
     "Understand your money. Manage your future with Finora AI.",
   ];
 
@@ -35,6 +59,12 @@ function Layout() {
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <main className="main">
         <Topbar title={title} subtitle={subtitle} onMenu={() => setMenuOpen(true)} />
+        {error && (
+          <div className="banner error" role="alert">
+            <span>{error}</span>
+            <button className="btn btn-ghost" onClick={reload}>Try again</button>
+          </div>
+        )}
         <div className="page" key={pathname}>
           <Outlet />
         </div>
@@ -46,20 +76,24 @@ function Layout() {
 
 export default function App() {
   return (
-    <FinanceProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/transactions" element={<Transactions />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/ai-insights" element={<AIInsights />} />
-            <Route path="/budgets" element={<Budgets />} />
-            <Route path="/settings" element={<Settings />} />
+    <ToastProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<AuthPage mode="login" />} />
+            <Route path="/register" element={<AuthPage mode="register" />} />
+            <Route element={<RequireAuth />}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/transactions" element={<Transactions />} />
+              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/ai-insights" element={<AIInsights />} />
+              <Route path="/budgets" element={<Budgets />} />
+              <Route path="/settings" element={<Settings />} />
+            </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </FinanceProvider>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ToastProvider>
   );
 }

@@ -3,10 +3,19 @@ import mongoose from 'mongoose'
 // Define transaction structure
 const transactionSchema = new mongoose.Schema({
 
+  // Owner of this transaction - every query is filtered by it
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true
+  },
+
   amount: {
     type: Number,
     required: true,
-    min: 0.01
+    min: 0.01,
+    max: 1000000000
   },
 
   type: {
@@ -17,12 +26,16 @@ const transactionSchema = new mongoose.Schema({
 
   category: {
     type: String,
-    required: true
+    required: true,
+    trim: true,
+    maxlength: 40
   },
 
   description: {
     type: String,
-    default: ''
+    default: '',
+    trim: true,
+    maxlength: 200
   },
 
   paymentMethod: {
@@ -46,6 +59,7 @@ const transactionSchema = new mongoose.Schema({
 
   currency: {
     type: String,
+    enum: ['INR', 'USD', 'EUR'],
     default: 'INR'
   },
 
@@ -58,6 +72,8 @@ const transactionSchema = new mongoose.Schema({
 }, {
   timestamps: true
 })
+
+transactionSchema.index({ user: 1, transactionDate: -1 })
 
 // Create Transaction model
 const Transaction = mongoose.model('Transaction', transactionSchema)

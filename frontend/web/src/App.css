@@ -341,3 +341,98 @@
   .tx-icon { width: 40px; height: 40px; }
   .tx-amount strong { font-size: 16px; }
 }
+
+/* ================= AUTH ================= */
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.auth-hero {
+  position: relative; overflow: hidden; padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; gap: 34px;
+  background: radial-gradient(700px 400px at 0% 100%, rgba(22, 217, 122, .18), transparent 70%), linear-gradient(180deg, #0c1424, #0a1220);
+  border-right: 1px solid var(--border);
+}
+.auth-hero .brand { padding: 0; position: absolute; top: 44px; left: 64px; }
+.auth-hero h1 { font-size: 46px; line-height: 1.15; letter-spacing: -1px; }
+.auth-hero h1 span { color: var(--green); }
+.auth-points { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.auth-points li { display: flex; align-items: center; gap: 14px; color: #c9d2df; font-size: 17px; }
+.auth-points svg { color: var(--green); flex-shrink: 0; }
+.auth-hero .corner-glow { position: absolute; left: -80px; right: auto; bottom: -80px; }
+.auth-panel { display: grid; place-items: center; padding: 40px 24px; }
+.auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 34px; }
+.auth-card h2 { font-size: 28px; }
+.auth-card .form-error { margin: -4px 0; }
+.btn.full { width: 100%; justify-content: center; }
+.link.inline { display: inline; font-size: inherit; }
+.link-btn { background: none; border: 0; color: var(--green); font-weight: 600; cursor: pointer; font-size: 13px; }
+
+.splash { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--muted); }
+.splash svg { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; transform: scale(.94); } }
+
+/* ================= DROPDOWNS ================= */
+.dropdown-wrap { position: relative; }
+button.avatar { border: 0; cursor: pointer; font-family: inherit; }
+button.avatar:focus-visible, .icon-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.dropdown {
+  position: absolute; right: 0; top: calc(100% + 10px); min-width: 240px; z-index: 40;
+  background: #111a2c; border: 1px solid var(--border-strong); border-radius: 12px; padding: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .45); animation: fadeUp .15s ease both;
+}
+.dropdown.wide { width: 340px; }
+.dropdown-head { padding: 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; font-weight: 600; display: flex; flex-direction: column; gap: 2px; }
+.dropdown-head small { color: var(--muted); font-weight: 400; }
+.dropdown-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px; background: none; border: 0; cursor: pointer; font-size: 15px; text-align: left; }
+.dropdown-item:hover, .notice:hover { background: rgba(255, 255, 255, .06); }
+.dropdown-empty { display: flex; align-items: center; gap: 10px; padding: 16px 12px; color: var(--muted); }
+.dropdown-empty svg { color: var(--green); }
+.notice { display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; }
+.notice strong { display: block; font-size: 14px; }
+.notice small { color: var(--muted); font-size: 13px; }
+.notice-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+.notice-icon.near { background: rgba(245, 158, 11, .15); color: var(--orange); }
+.notice-icon.over { background: rgba(255, 77, 94, .15); color: var(--red); }
+
+/* ================= TOASTS / BANNERS / MODAL ================= */
+.toasts { position: fixed; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+.toast {
+  display: flex; align-items: center; gap: 10px; min-width: 260px; max-width: 380px; padding: 12px 10px 12px 14px;
+  background: #111a2c; border: 1px solid rgba(22, 217, 122, .4); border-radius: 10px; box-shadow: var(--shadow); animation: fadeUp .2s ease both;
+}
+.toast > svg { color: var(--green); flex-shrink: 0; }
+.toast span { flex: 1; font-size: 14px; }
+.toast.error { border-color: rgba(255, 77, 94, .5); }
+.toast.error > svg { color: var(--red); }
+.toast .icon-btn { width: 28px; height: 28px; }
+
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; margin: 0 0 20px; border-radius: 10px; }
+.banner.error { background: rgba(255, 77, 94, .1); border: 1px solid rgba(255, 77, 94, .35); color: #ffb3bb; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(3, 7, 15, .7); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 20px; animation: fadeUp .15s ease both; }
+.modal { width: 100%; max-height: 90vh; overflow-y: auto; }
+.modal .tx-form { background: none; border: 0; box-shadow: none; padding: 0; }
+.btn-danger-solid { background: var(--red); color: #fff; }
+.btn-danger-solid:hover { filter: brightness(1.08); }
+
+/* ================= MISC ================= */
+.tx-actions { display: flex; gap: 2px; }
+.input-wrap.disabled { opacity: .6; }
+.input-wrap input:disabled { cursor: not-allowed; }
+.input-wrap input[type="date"] { color-scheme: dark; }
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+.skeleton-list { display: flex; flex-direction: column; gap: 10px; }
+.skeleton { height: 78px; border-radius: 10px; background: linear-gradient(90deg, rgba(255,255,255,.03) 25%, rgba(255,255,255,.07) 50%, rgba(255,255,255,.03) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 900px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-hero { display: none; }
+  .dropdown.wide { width: min(340px, 90vw); }
+  .tx-item { flex-wrap: wrap; }
+  .tx-actions { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 900px) {
+  .topbar-actions { gap: 10px; }
+  .search { min-width: 0; }
+}
