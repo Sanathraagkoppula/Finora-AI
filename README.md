@@ -40,6 +40,12 @@ Open http://localhost:5173 and create an account.
 > Transactions created before login was added have no owner, so they won't
 > appear. Delete them in Atlas (Browse collections → transactions) or re-add them.
 
+## Bank statement import
+Upload a CSV, Excel or PDF statement (HDFC, SBI, ICICI, Axis, Kotak and most Indian banks) on the
+**Import** page. Transactions are auto-categorised, duplicates are flagged, and you choose what to save.
+See [docs/FEATURE-1-STATEMENT-IMPORT.md](docs/FEATURE-1-STATEMENT-IMPORT.md) for files, API and Thunder Client tests.
+Sample statements: `sample-statements/`. Thunder Client collection: `thunder-client/`.
+
 ## Mobile & tablet
 - Phones (≤900px): bottom tab bar, swipeable balance cards, bottom-sheet dialogs, full-width menus
 - Tablets (901–1180px): icon-only sidebar
@@ -62,6 +68,10 @@ All routes except register/login need `Authorization: Bearer <token>`.
 | GET / PUT / DELETE | /api/transactions/:id | Read / edit / delete |
 | GET / POST | /api/budgets | List / create |
 | PUT / DELETE | /api/budgets/:id | Change limit / delete |
+| POST | /api/imports/preview | Upload a statement (raw bytes) → preview |
+| POST | /api/imports/:id/commit | Save selected rows |
+| GET | /api/imports | Import history |
+| GET / DELETE | /api/imports/:id | Preview rows / undo import |
 
 ## Security built in
 - Passwords hashed with scrypt; login tokens signed (HS256), expire after 7 days, revoked on password change

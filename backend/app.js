@@ -4,6 +4,7 @@ import cors from 'cors'
 import authRoutes from './routes/authRoutes.js'
 import transactionRoutes from './routes/transactionRoutes.js'
 import budgetRoutes from './routes/budgetRoutes.js'
+import importRoutes from './routes/importRoutes.js'
 import { securityHeaders, rateLimit } from './middleware/security.js'
 
 const app = express()
@@ -20,17 +21,21 @@ if (process.env.TRUST_PROXY) app.set('trust proxy', 1) // set when deployed behi
 
 app.use(securityHeaders)
 app.use(cors({ origin: allowedOrigins }))
-app.use(express.json({ limit: '20kb' }))
+// Small JSON bodies everywhere except the import routes, which parse their own (file upload / larger selections)
+const smallJson = express.json({ limit: '20kb' })
+app.use((req, res, next) => (req.path.startsWith('/api/imports') ? next() : smallJson(req, res, next)))
 
 // Rate limits: strict on login/register (stops password guessing), looser elsewhere
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, message: 'Too many login attempts. Try again in 15 minutes.' }))
 app.use('/api/auth/register', rateLimit({ windowMs: 60 * 60 * 1000, limit: 10 }))
+app.use('/api/imports/preview', rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, message: 'Too many uploads. Try again in an hour.' }))
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 500 }))
 
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/transactions', transactionRoutes)
 app.use('/api/budgets', budgetRoutes)
+app.use('/api/imports', importRoutes)
 
 // Health check
 app.get('/', (req, res) => {

@@ -8,12 +8,16 @@ export const CATEGORY_COLORS = {
   Education: "#6366f1",
   Rent: "#f97316",
   Salary: "#22c55e",
+  Freelancing: "#06b6d4",
+  Business: "#eab308",
+  Other: "#2f8cff",
   Others: "#2f8cff",
 };
 
+// Same list the server's auto-categoriser uses, plus Health & Rent for manual entries
 export const CATEGORIES = [
-  "Food", "Transport", "Shopping", "Bills", "Entertainment",
-  "Health", "Education", "Rent", "Salary", "Others",
+  "Food", "Shopping", "Transport", "Education", "Entertainment",
+  "Bills", "Salary", "Freelancing", "Business", "Health", "Rent", "Other",
 ];
 
 // Must match the paymentMethod enum in backend/models/Transaction.js

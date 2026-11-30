@@ -1,0 +1,600 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Finora AI - Statement Import",
+  "collectionId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+  "dateExported": "2026-12-01T00:00:00Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "40cf4cab-cafc-424a-81b8-d02fea0c5dab",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "01 Register (run once)",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Sanath\",\n  \"email\": \"sanath.test@example.com\",\n  \"password\": \"Finora2026\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ]
+    },
+    {
+      "_id": "289c32a4-e3a8-4124-914e-f5ad70e34691",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "02 Login",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"sanath.test@example.com\",\n  \"password\": \"Finora2026\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ]
+    },
+    {
+      "_id": "fac6b6d1-fc6a-474c-b525-da9751fa6414",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "03 Categories",
+      "url": "{{baseUrl}}/imports/categories",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "9f779901-b879-4bc4-a0d1-5ddbabf8f631",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "04 Preview HDFC CSV",
+      "url": "{{baseUrl}}/imports/preview",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "X-File-Name",
+          "value": "HDFC_Statement_Nov2026.csv"
+        },
+        {
+          "name": "X-Import-Consent",
+          "value": "yes"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "binary",
+        "raw": "",
+        "form": [],
+        "binary": "D:\\react\\AI-Finance-Tracker\\sample-statements\\HDFC_Statement_Nov2026.csv"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.batch.id",
+          "action": "setto",
+          "value": "{{importId}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.batch.stats.found",
+          "action": "equal",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "_id": "fffcea8c-a305-4e1a-bcc2-b041d82558a7",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "05 Preview SBI Excel",
+      "url": "{{baseUrl}}/imports/preview",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "X-File-Name",
+          "value": "SBI_Statement_Nov2026.xlsx"
+        },
+        {
+          "name": "X-Import-Consent",
+          "value": "yes"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "binary",
+        "raw": "",
+        "form": [],
+        "binary": "D:\\react\\AI-Finance-Tracker\\sample-statements\\SBI_Statement_Nov2026.xlsx"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.batch.id",
+          "action": "setto",
+          "value": "{{importId}}"
+        }
+      ]
+    },
+    {
+      "_id": "918862e2-216d-47ba-86d6-069b4314ba65",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "06 Preview Axis PDF",
+      "url": "{{baseUrl}}/imports/preview",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "X-File-Name",
+          "value": "Axis_Statement_Nov2026.pdf"
+        },
+        {
+          "name": "X-Import-Consent",
+          "value": "yes"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "binary",
+        "raw": "",
+        "form": [],
+        "binary": "D:\\react\\AI-Finance-Tracker\\sample-statements\\Axis_Statement_Nov2026.pdf"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.batch.id",
+          "action": "setto",
+          "value": "{{importId}}"
+        }
+      ]
+    },
+    {
+      "_id": "5ad9dd18-900d-41aa-b845-0b4cb30a125d",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "07 Get preview rows",
+      "url": "{{baseUrl}}/imports/{{importId}}",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ff1ec3fb-d6b1-436e-bc24-36ae8738d3e1",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "08 Commit selected rows (+ edit a category)",
+      "url": "{{baseUrl}}/imports/{{importId}}/commit",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"rows\": [\n    {\n      \"rowId\": 0\n    },\n    {\n      \"rowId\": 1\n    },\n    {\n      \"rowId\": 2,\n      \"category\": \"Bills\"\n    },\n    {\n      \"rowId\": 8,\n      \"category\": \"Food\"\n    }\n  ]\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "1376e9f6-b6e9-4f9c-9aae-0adaf72646d6",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "09 Commit again (expect 409)",
+      "url": "{{baseUrl}}/imports/{{importId}}/commit",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"all\": true}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ]
+    },
+    {
+      "_id": "1b4dfb92-6042-4171-a00d-2c6f10d08de2",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "10 Preview same file again (duplicates)",
+      "url": "{{baseUrl}}/imports/preview",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "X-File-Name",
+          "value": "Axis_Statement_Nov2026.pdf"
+        },
+        {
+          "name": "X-Import-Consent",
+          "value": "yes"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "binary",
+        "raw": "",
+        "form": [],
+        "binary": "D:\\react\\AI-Finance-Tracker\\sample-statements\\Axis_Statement_Nov2026.pdf"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.batch.id",
+          "action": "setto",
+          "value": "{{importId}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.batch.stats.duplicates",
+          "action": "equal",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "_id": "d2f4e968-f7df-4333-8906-dca8430dd7bc",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "11 Import All new rows",
+      "url": "{{baseUrl}}/imports/{{importId}}/commit",
+      "method": "POST",
+      "sortNum": 110000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"all\": true}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "cff7b450-f5f4-4f65-8503-2d029d95458c",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "12 Import history",
+      "url": "{{baseUrl}}/imports",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "4fbd7d56-3b94-45df-b02d-e9e3cbabb619",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "13 Dashboard summary",
+      "url": "{{baseUrl}}/transactions/summary",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "dd28fd57-2b67-46fc-a936-6b800e382960",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "14 Undo last import",
+      "url": "{{baseUrl}}/imports/{{importId}}",
+      "method": "DELETE",
+      "sortNum": 140000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fec18853-7c3f-4f69-a79f-3f6cd9659e80",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "15 Security: no consent (expect 400)",
+      "url": "{{baseUrl}}/imports/preview",
+      "method": "POST",
+      "sortNum": 150000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream"
+        },
+        {
+          "name": "X-File-Name",
+          "value": "HDFC_Statement_Nov2026.csv"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "binary",
+        "raw": "",
+        "form": [],
+        "binary": "D:\\react\\AI-Finance-Tracker\\sample-statements\\HDFC_Statement_Nov2026.csv"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "22aa0e4c-f6e5-48f8-b8fa-7c59fe5bba3b",
+      "colId": "0351f6c3-6d1e-4212-be83-3c382601097b",
+      "containerId": "",
+      "name": "16 Security: no token (expect 401)",
+      "url": "{{baseUrl}}/imports",
+      "method": "GET",
+      "sortNum": 160000,
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    }
+  ]
+}

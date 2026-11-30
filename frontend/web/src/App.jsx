@@ -13,6 +13,7 @@ import AIInsights from "./pages/AIInsights";
 import Budgets from "./pages/Budgets";
 import Settings from "./pages/Settings";
 import AuthPage from "./pages/AuthPage";
+import Import from "./pages/Import";
 import { LogoBars } from "./components/Icons";
 import { greeting } from "./utils/format";
 import "./App.css";
@@ -23,6 +24,7 @@ const PAGE_TITLES = {
   "/ai-insights": ["AI Insights", "Personalised tips based on your spending habits."],
   "/budgets": ["Budgets", "Set monthly limits and stay on track."],
   "/settings": ["Settings", "Manage your profile, security and preferences."],
+  "/import": ["Import Statement", "Upload a bank statement and import transactions automatically."],
 };
 
 function Splash() {
@@ -91,6 +93,7 @@ export default function App() {
               <Route path="/ai-insights" element={<AIInsights />} />
               <Route path="/budgets" element={<Budgets />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/import" element={<Import />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

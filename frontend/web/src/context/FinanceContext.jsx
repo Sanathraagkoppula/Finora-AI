@@ -13,6 +13,8 @@ const normalizeTx = (t) => ({
   description: t.description || "",
   paymentMethod: t.paymentMethod || "Other",
   currency: t.currency || "INR",
+  source: t.source || "manual",
+  referenceId: t.referenceId || null,
   date: t.transactionDate || t.createdAt || new Date().toISOString(),
 });
 

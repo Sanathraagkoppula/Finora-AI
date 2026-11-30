@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
 import {
   IconHome, IconTransfer, IconAnalytics, IconSparkle, IconWallet, IconSettings,
-  IconCrown, IconArrowRight, LogoBars, IconX,
+  IconCrown, IconArrowRight, LogoBars, IconX, IconUpload,
 } from "./Icons";
 
 const links = [
@@ -11,6 +11,7 @@ const links = [
   { to: "/analytics", label: "Analytics", icon: IconAnalytics },
   { to: "/ai-insights", label: "AI Insights", icon: IconSparkle },
   { to: "/budgets", label: "Budgets", icon: IconWallet },
+  { to: "/import", label: "Import", icon: IconUpload },
   { to: "/settings", label: "Settings", icon: IconSettings },
 ];
 

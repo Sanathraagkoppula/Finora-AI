@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useFinance } from "../context/FinanceContext";
 import { useToast } from "../context/ToastContext";
 import TransactionItem from "../components/TransactionItem";
 import TransactionForm from "../components/TransactionForm";
 import { Modal, ConfirmDialog } from "../components/Modal";
-import { IconPlus, IconSearch, IconDownload } from "../components/Icons";
+import { IconPlus, IconSearch, IconDownload, IconUpload } from "../components/Icons";
 import { CATEGORIES, PAYMENT_METHODS, formatINR, formatDate } from "../utils/format";
 
 const PAGE_SIZE = 20;
@@ -85,6 +86,7 @@ export default function Transactions() {
         <div className="card-head between wrap">
           <h2>All Transactions <span className="muted small">({filtered.length})</span></h2>
           <div className="row-gap">
+            <Link to="/import" className="btn btn-ghost"><IconUpload size={18} /> Import</Link>
             <button className="btn btn-ghost" onClick={exportCSV}><IconDownload size={18} /> Export CSV</button>
             {!adding && <button className="btn btn-primary" onClick={() => setAdding(true)}><IconPlus size={18} /> New</button>}
           </div>

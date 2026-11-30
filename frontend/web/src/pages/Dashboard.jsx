@@ -32,13 +32,21 @@ export default function Dashboard() {
           <div className="card-head between">
             <div className="card-head">
               <span className="head-icon ghost"><IconFile size={26} /></span>
-              <h2>Recent Transactions</h2>
+              <h2>Recent Transactions <span className="count-chip" title="Total transactions">{transactions.length}</span></h2>
             </div>
-            <Link to="/transactions" className="link">View All <IconArrowRight size={18} /></Link>
+            <div className="row-gap">
+              <Link to="/import" className="btn btn-ghost sm import-btn"><IconUpload size={16} /> Import Statement</Link>
+              <Link to="/transactions" className="link">View All <IconArrowRight size={18} /></Link>
+            </div>
           </div>
           <div className="tx-list">
             {loading && transactions.length === 0 && <div className="skeleton-list">{[1, 2].map((i) => <div key={i} className="skeleton" />)}</div>}
-            {!loading && transactions.length === 0 && <p className="empty">No transactions yet. Add your first one above.</p>}
+            {!loading && transactions.length === 0 && (
+              <div className="empty-cta">
+                <p className="empty">No transactions yet. Add one above, or import them from your bank statement.</p>
+                <Link to="/import" className="btn btn-primary"><IconUpload size={18} /> Import Bank Statement</Link>
+              </div>
+            )}
             {transactions.slice(0, 5).map((t) => <TransactionItem key={t.id} t={t} />)}
           </div>
         </section>

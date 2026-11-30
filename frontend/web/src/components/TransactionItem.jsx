@@ -10,7 +10,7 @@ export default function TransactionItem({ t, onDelete, onEdit }) {
       </div>
       <div className="tx-info">
         <strong>{t.description || t.category}</strong>
-        <span className="tx-meta">{t.category} · {t.paymentMethod}</span>
+        <span className="tx-meta">{t.category} · {t.paymentMethod}{t.source === "imported" && <i className="src-tag" title="Imported from a bank statement">Imported</i>}</span>
       </div>
       <div className="tx-amount">
         <strong className={income ? "pos" : "neg"}>

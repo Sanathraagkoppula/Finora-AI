@@ -1,0 +1,21 @@
+{
+  "clientName": "Thunder Client",
+  "envName": "Finora Local",
+  "envId": "13586581-49ff-43c3-a213-f97ad7fb71da",
+  "dateExported": "2026-12-01T00:00:00Z",
+  "version": "1.2",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "name": "token",
+      "value": ""
+    },
+    {
+      "name": "importId",
+      "value": ""
+    }
+  ]
+}

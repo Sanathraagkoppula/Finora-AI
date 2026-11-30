@@ -67,4 +67,21 @@ export const createBudget = (data) => API.post("/budgets", data);
 export const updateBudget = (id, data) => API.put(`/budgets/${id}`, data);
 export const deleteBudget = (id) => API.delete(`/budgets/${id}`);
 
+// Statement import
+// The file is sent as raw bytes (no multipart) and validated on the server by its content.
+export const previewImport = (file, onUploadProgress) =>
+  API.post("/imports/preview", file, {
+    headers: {
+      "Content-Type": "application/octet-stream",
+      "X-File-Name": encodeURIComponent(file.name),
+      "X-Import-Consent": "yes",
+    },
+    timeout: 120000,
+    onUploadProgress,
+  });
+export const getImport = (id) => API.get(`/imports/${id}`);
+export const commitImport = (id, body) => API.post(`/imports/${id}/commit`, body, { timeout: 120000 });
+export const getImports = () => API.get("/imports");
+export const deleteImport = (id) => API.delete(`/imports/${id}`);
+
 export default API;
