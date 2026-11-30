@@ -65,4 +65,33 @@ const Transaction = mongoose.model(
   transactionSchema
 )
 
+
+
+
+// GET: Retrieve all transactions
+router.get('/', async (req, res) => {
+  try {
+
+    // Fetch transactions from MongoDB
+    const transactions = await Transaction.find()
+      .sort({ transactionDate: -1 })
+
+    // Send transactions to frontend
+    res.status(200).json({
+      success: true,
+      count: transactions.length,
+      data: transactions
+    })
+
+  } catch (error) {
+
+    res.status(500).json({
+      success: false,
+      message: error.message
+    })
+
+  }
+})
+
+
 export default Transaction
