@@ -33,6 +33,7 @@ const transactionSchema = new mongoose.Schema({
       'Debit Card',
       'Credit Card',
       'Net Banking',
+      'Bank Transfer',
       'Other'
     ],
     default: 'Other'

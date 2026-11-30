@@ -25,6 +25,51 @@ router.get('/', async (req, res) => {
 })
 
 
+// GET: Calculate financial summary
+// NOTE: This must stay ABOVE '/:id', otherwise Express treats "summary" as an id.
+router.get('/summary', async (req, res) => {
+  try {
+
+    // Step 1: Get all transactions
+    const transactions = await Transaction.find()
+
+    // Step 2: Calculate total income
+    const totalIncome = transactions
+      .filter(transaction => transaction.type === 'income')
+      .reduce((sum, transaction) => {
+        return sum + transaction.amount
+      }, 0)
+
+    // Step 3: Calculate total expenses
+    const totalExpenses = transactions
+      .filter(transaction => transaction.type === 'expense')
+      .reduce((sum, transaction) => {
+        return sum + transaction.amount
+      }, 0)
+
+    // Step 4: Calculate remaining balance
+    const balance = totalIncome - totalExpenses
+
+    // Step 5: Send response
+    res.status(200).json({
+      success: true,
+      summary: {
+        totalIncome,
+        totalExpenses,
+        balance,
+        totalTransactions: transactions.length
+      }
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    })
+  }
+})
+
+
 // GET: Retrieve a single transaction by ID
 router.get('/:id', async (req, res) => {
   try {
